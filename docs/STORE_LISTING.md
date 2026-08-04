@@ -8,16 +8,25 @@ Use this file while filling out the [Chrome Web Store Developer Dashboard](https
 |-------|------|
 | Extension ZIP | `store/fiverr-conversation-extractor-2.0.0.zip` |
 | Store icon (128×128) | `store/icon-128.png` |
-| Screenshot 1 | `store/screenshots/screenshot-1-sidepanel.png` (1280×800) |
-| Screenshot 2 | `store/screenshots/screenshot-2-dashboard.png` (1280×800) |
+| Screenshot 1 | `store/screenshots/screenshot-1-sidepanel.png` (1280×800) — side panel UI |
+| Screenshot 2 | `store/screenshots/screenshot-2-dashboard.png` (1280×800) — full dashboard |
 | Small promo tile | `store/promo-small-440x280.png` |
 | Privacy policy (host this) | `docs/privacy-policy.html` |
 
-Rebuild anytime with:
+Rebuild package anytime with:
 
 ```bash
 ./build.sh
 ```
+
+Recapture live screenshots in Brave (loads `dist/`):
+
+```bash
+npm install
+npm run capture:screenshots
+```
+
+Chrome DevTools MCP is configured in [`.cursor/mcp.json`](../.cursor/mcp.json) (Brave + extension load). Restart Cursor / enable the MCP server to control Brave from the agent.
 
 ## Store listing fields
 
@@ -109,6 +118,11 @@ Provides the primary extension UI beside the browser so users can extract and ma
 ### Host permission: https://www.fiverr.com/*
 ```
 Required to run on Fiverr pages, read the user’s own inbox/orders/earnings UI content, and extract data the user chooses to back up. No other sites are accessed.
+```
+
+### Remote code
+```
+This extension does not use remote code. All JavaScript and CSS ship inside the extension package. There is no remotely hosted script, no eval of remote payloads, and no remote configuration that changes extension behavior. Any network requests are only to https://www.fiverr.com when the user triggers extraction on a page they already have open.
 ```
 
 ## Privacy practices (dashboard checklist)

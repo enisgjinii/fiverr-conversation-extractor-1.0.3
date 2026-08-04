@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--executablePath=/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+        "--viewport=1280x800",
+        "--category-extensions",
+        "--no-usage-statistics",
+        "--ignore-default-chrome-arg=--disable-extensions",
+        "--chrome-arg=--disable-extensions-except=/Users/enisgjini/Desktop/fiverr-conversation-extractor-1.0.3/dist",
+        "--chrome-arg=--load-extension=/Users/enisgjini/Desktop/fiverr-conversation-extractor-1.0.3/dist"
+      ]
+    }
+  }
+}
