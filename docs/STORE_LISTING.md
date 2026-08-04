@@ -11,7 +11,8 @@ Use this file while filling out the [Chrome Web Store Developer Dashboard](https
 | Screenshot 1 | `store/screenshots/screenshot-1-sidepanel.png` (1280×800) — side panel UI |
 | Screenshot 2 | `store/screenshots/screenshot-2-dashboard.png` (1280×800) — full dashboard |
 | Small promo tile | `store/promo-small-440x280.png` |
-| Privacy policy (host this) | `docs/privacy-policy.html` |
+| Privacy policy URL (use this) | https://enisgjinii.github.io/fiverr-conversation-extractor-privacy/ |
+| Privacy policy (source) | `docs/privacy-policy.html` |
 
 Rebuild package anytime with:
 
@@ -143,12 +144,19 @@ Typical answers for this extension:
 
 ## Host the privacy policy (required before submit)
 
-Chrome needs a **public HTTPS URL**. Quick options:
+**Live URL (paste into Chrome Web Store → Privacy policy URL):**
 
-1. **GitHub Pages** — push `docs/privacy-policy.html` and enable Pages; URL like `https://YOUR_USER.github.io/REPO/privacy-policy.html` (or `/docs/privacy-policy.html` depending on setup).
-2. **Raw via your site** — upload the file to any static host you control.
+```
+https://enisgjinii.github.io/fiverr-conversation-extractor-privacy/
+```
 
-Then paste that URL into the Dashboard → Privacy tab → Privacy Policy field.
+Also valid:
+
+```
+https://enisgjinii.github.io/fiverr-conversation-extractor-privacy/privacy-policy.html
+```
+
+Hosted via GitHub Pages from the public repo [`enisgjinii/fiverr-conversation-extractor-privacy`](https://github.com/enisgjinii/fiverr-conversation-extractor-privacy) (keeps the main extension repo private).
 
 ## Submit checklist
 
