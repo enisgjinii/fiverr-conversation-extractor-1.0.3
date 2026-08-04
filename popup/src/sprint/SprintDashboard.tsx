@@ -17,8 +17,6 @@ import { SeptemberPanel } from './panels/SeptemberPanel'
 import { CompetitorsPanel } from './panels/CompetitorsPanel'
 import { SeoPanel } from './panels/SeoPanel'
 import { CommandPanel } from './panels/CommandPanel'
-import { TodoistPanel } from './panels/TodoistPanel'
-import { useTodoist } from './useTodoist'
 
 function SprintSkeleton() {
   return (
@@ -53,14 +51,11 @@ function SprintError({ message, onReset }: { message?: string | null; onReset: (
 export function SprintDashboard({ view }: { view: SprintDashboardView }) {
   const store = useSprintStore()
   const data = store.store
-  const todoist = useTodoist(data, store.persist)
 
   if (store.loading) return <SprintSkeleton />
   if (!data || !store.stats) return <SprintError message={store.error} onReset={store.resetStore} />
 
   switch (view) {
-    case 'sprint-todoist':
-      return <TodoistPanel data={data} stats={store.stats} todoist={todoist} />
     case 'sprint-command':
       return (
         <CommandPanel
@@ -69,7 +64,6 @@ export function SprintDashboard({ view }: { view: SprintDashboardView }) {
           nextAction={store.nextAction}
           setTaskStatus={store.setTaskStatus}
           upsertJournal={store.upsertJournal}
-          todoist={todoist}
           onNavigate={() => undefined}
         />
       )

@@ -2,15 +2,27 @@
   "manifest_version": 3,
   "name": "Fiverr Conversation Extractor",
   "version": "2.0.0",
-  "description": "Extract conversations, orders, earnings from Fiverr",
+  "description": "Extract conversations, orders, and earnings from Fiverr — local backup & dashboard.",
   "permissions": ["activeTab", "storage", "scripting", "downloads", "tabs", "sidePanel"],
-  "host_permissions": ["https://www.fiverr.com/*", "https://api.todoist.com/*"],
+  "host_permissions": ["https://www.fiverr.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "side_panel": { "default_path": "sidepanel.html" },
   "background": { "service_worker": "background.js" },
   "content_scripts": [{ "matches": ["https://www.fiverr.com/*"], "js": ["content.js"] }],
-  "action": { "default_title": "Open Fiverr Extractor" },
+  "action": {
+    "default_title": "Open Fiverr Extractor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
   "web_accessible_resources": [{
     "resources": ["dashboard.html", "dashboard.js", "dashboard.css"],
-    "matches": ["<all_urls>"]
+    "matches": ["https://www.fiverr.com/*"]
   }]
 }

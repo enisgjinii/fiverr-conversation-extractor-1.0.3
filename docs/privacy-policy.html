@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Fiverr Conversation Extractor</title>
+  <style>
+    :root {
+      --bg: #0f1720;
+      --card: #16202c;
+      --text: #e8eef4;
+      --muted: #9aabbc;
+      --accent: #1dbf73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #0b1219 0%, #132033 50%, #0f1720 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    h1 { font-size: 1.85rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.15rem; margin: 32px 0 10px; color: var(--accent); }
+    p, li { color: var(--muted); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 16px 0;
+    }
+    ul { padding-left: 1.2rem; }
+    a { color: var(--accent); }
+    strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Fiverr Conversation Extractor · Last updated: August 4, 2026</p>
+
+    <div class="card">
+      <p>
+        This Chrome extension helps freelancers extract and back up their own Fiverr inbox conversations,
+        orders, earnings, reviews, and related page data. We designed it to keep your data on your device.
+      </p>
+    </div>
+
+    <h2>What data the extension accesses</h2>
+    <p>When you use the extension on <strong>fiverr.com</strong>, it may read information already visible in your logged-in Fiverr session, including:</p>
+    <ul>
+      <li>Inbox contacts and conversation messages (including replies and attachment metadata)</li>
+      <li>Orders, earnings, reviews, and notification-related page data you choose to fetch</li>
+      <li>Basic page context needed to run extraction (for example, the active Fiverr tab)</li>
+    </ul>
+    <p>The extension does <strong>not</strong> ask you to enter your Fiverr password. It only works while you are already signed in to Fiverr in Chrome.</p>
+
+    <h2>How data is stored and used</h2>
+    <ul>
+      <li><strong>Local storage only:</strong> Extracted data and settings are stored in Chrome’s local extension storage on your computer.</li>
+      <li><strong>Downloads:</strong> When you export Markdown, JSON, or attachments, files are saved to your Downloads folder (or the location you choose in Chrome).</li>
+      <li><strong>Purpose:</strong> Data is used solely to provide backup, viewing, organization, and export features inside the extension.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do <strong>not</strong> sell your data.</li>
+      <li>We do <strong>not</strong> operate a remote analytics or tracking server for this extension.</li>
+      <li>We do <strong>not</strong> upload your conversations, orders, or earnings to our own servers.</li>
+      <li>We do <strong>not</strong> share your data with third parties for advertising.</li>
+    </ul>
+
+    <h2>Network access</h2>
+    <p>
+      The extension requests host access to <code>https://www.fiverr.com/*</code> so it can interact with Fiverr pages
+      you have open and extract the content you request. It does not phone home to a separate backend for your message content.
+    </p>
+
+    <h2>Permissions overview</h2>
+    <ul>
+      <li><strong>activeTab / tabs / scripting:</strong> Detect Fiverr tabs and run extraction scripts you trigger.</li>
+      <li><strong>storage:</strong> Save extracted data and preferences locally.</li>
+      <li><strong>downloads:</strong> Save exports and attachments to your device.</li>
+      <li><strong>sidePanel:</strong> Show the extension UI beside the browser window.</li>
+    </ul>
+
+    <h2>Data retention and deletion</h2>
+    <p>
+      Data remains on your device until you clear it (for example, by removing stored data in the extension,
+      clearing Chrome extension storage, or uninstalling the extension). Uninstalling removes the extension’s local storage.
+      Downloaded files remain in your Downloads folder until you delete them.
+    </p>
+
+    <h2>Children’s privacy</h2>
+    <p>This extension is intended for adult freelancers and business users. It is not directed at children under 13.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we will update the “Last updated” date on this page. Continued use after changes means you accept the updated policy.</p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about privacy: open an issue on the project repository or contact the publisher listed on the
+      Chrome Web Store listing for this extension.
+    </p>
+  </main>
+</body>
+</html>

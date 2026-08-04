@@ -17,7 +17,6 @@ import type {
   WeeklyReview,
 } from './types'
 import { loadSprintStore, resetSprintStore, saveSprintStore } from './storage'
-import { loadTodoistConfig, saveTodoistConfig, syncSingleTaskToTodoist } from './todoist'
 import {
   computeSprintStats,
   getNextBestAction,
@@ -73,38 +72,20 @@ export function useSprintStore() {
 
   const setTaskStatus = useCallback(
     async (taskId: string, status: TaskStatus) => {
-      let updatedTask: SprintTask | null = null
       await update((prev) => ({
         ...prev,
         tasks: prev.tasks.map((t) => {
           if (t.id === taskId) {
-            updatedTask = {
+            return {
               ...t,
               status,
               completedAt: status === 'done' ? new Date().toISOString() : undefined,
               updatedAt: new Date().toISOString(),
             }
-            return updatedTask
           }
           return t
         }),
       }))
-
-      if (updatedTask) {
-        try {
-          const config = await loadTodoistConfig()
-          if (config.syncOnComplete && config.apiKey) {
-            const { task, config: nextConfig } = await syncSingleTaskToTodoist(updatedTask, config)
-            await saveTodoistConfig(nextConfig)
-            await update((prev) => ({
-              ...prev,
-              tasks: prev.tasks.map((t) => (t.id === taskId ? task : t)),
-            }))
-          }
-        } catch (e) {
-          console.error('Todoist sync on complete failed', e)
-        }
-      }
     },
     [update]
   )

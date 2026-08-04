@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  BookOpen, Cloud, Flame, Loader2, RefreshCw, Rocket, Sparkles, Target, TrendingUp,
+  BookOpen, Flame, Rocket, Sparkles, Target, TrendingUp,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -11,9 +11,6 @@ import type { DailyJournalEntry, SprintStore } from '../types'
 import type { UseSprintStoreReturn } from '../useSprintStore'
 import { getTodayKey } from '../utils'
 import { MetricCard, NextActionCard, ProgressRing } from '../components'
-import type { useTodoist } from '../useTodoist'
-
-type TodoistHook = ReturnType<typeof useTodoist>
 
 interface CommandPanelProps {
   data: SprintStore
@@ -22,7 +19,6 @@ interface CommandPanelProps {
   upsertJournal: UseSprintStoreReturn['upsertJournal']
   setTaskStatus: UseSprintStoreReturn['setTaskStatus']
   onNavigate?: (view: string) => void
-  todoist?: TodoistHook
 }
 
 export function CommandPanel({
@@ -32,7 +28,6 @@ export function CommandPanel({
   upsertJournal,
   setTaskStatus,
   onNavigate,
-  todoist,
 }: CommandPanelProps) {
   const today = getTodayKey()
   const journal = data.journal ?? []
@@ -89,38 +84,6 @@ export function CommandPanel({
         <MetricCard label="Gig Avg" value={`${stats.gigAvg}%`} icon={Rocket} accent="blue" />
         <MetricCard label="Pipeline $" value={`$${stats.pipelineValue.toLocaleString()}`} icon={TrendingUp} accent="amber" />
       </div>
-
-      {todoist && (
-        <Card className="border-blue-500/20">
-          <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10">
-                <Cloud className="h-5 w-5 text-blue-600" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">Todoist Sync</p>
-                <p className="text-xs text-muted-foreground">
-                  {todoist.connected
-                    ? `${todoist.syncedCount}/${data.tasks.length} tasks linked · ${todoist.unsyncedCount} pending`
-                    : 'Connect Todoist to sync sprint tasks across devices'}
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              {todoist.connected ? (
-                <Button size="sm" variant="outline" disabled={todoist.syncing} onClick={() => void todoist.runSync('both')}>
-                  {todoist.syncing ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : <RefreshCw className="h-4 w-4 mr-1" />}
-                  Sync Now
-                </Button>
-              ) : (
-                <Button size="sm" variant="outline" onClick={() => onNavigate?.('sprint-todoist')}>
-                  Connect Todoist
-                </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      )}
 
       <NextActionCard
         task={nextAction}

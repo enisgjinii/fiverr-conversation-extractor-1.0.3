@@ -236,11 +236,6 @@ export function TaskRow({
               {task.title}
             </p>
             <div className="flex items-center gap-1.5 shrink-0">
-              {task.todoistId && (
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0 border bg-blue-500/10 text-blue-600 border-blue-500/30" title="Synced to Todoist">
-                  TD
-                </Badge>
-              )}
               <PriorityBadge priority={task.priority} />
               <StatusBadge status={task.status} />
             </div>

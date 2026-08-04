@@ -9,7 +9,7 @@ import {
   AlertTriangle, Rocket, Download, Database, LogOut, User, Loader2, CheckCircle2,
   AlertCircle, Play, Pause, MessageSquare, Target, CalendarDays, UserCog,
   Briefcase, LineChart, Flame, Handshake, Image, ClipboardList, Flag,
-  Search, Radar, Command, ListTodo,
+  Search, Radar, Command,
 } from "lucide-react"
 
 export type DashboardView =
@@ -40,7 +40,6 @@ export type DashboardView =
   | "sprint-competitors"
   | "sprint-seo"
   | "sprint-command"
-  | "sprint-todoist"
 
 interface NavItem {
   id: DashboardView
@@ -86,7 +85,6 @@ const navGroups: NavGroup[] = [
     label: "Growth Sprint",
     items: [
       { id: "sprint-command", label: "Command Center", icon: Command },
-      { id: "sprint-todoist", label: "Todoist Sync", icon: ListTodo },
       { id: "sprint-overview", label: "Sprint Overview", icon: Target },
       { id: "sprint-today", label: "Today Focus", icon: CalendarDays },
       { id: "sprint-profile", label: "Profile Cleanup", icon: UserCog },

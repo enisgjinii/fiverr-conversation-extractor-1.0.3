@@ -62,8 +62,6 @@ export interface SprintTask {
   effort?: 'xs' | 's' | 'm' | 'l' | 'xl'
   relatedGigId?: string
   checklist?: { id: string; text: string; done: boolean }[]
-  todoistId?: string
-  todoistSyncedAt?: string
   createdAt: string
   updatedAt: string
 }
@@ -344,7 +342,6 @@ export type SprintDashboardView =
   | 'sprint-competitors'
   | 'sprint-seo'
   | 'sprint-command'
-  | 'sprint-todoist'
 
 export interface SprintStats {
   total: number
