@@ -31,23 +31,16 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: store/fiverr-conversation-extractor-*.zip
+          files: store/fiverr-conversation-extractor-2.1.0.zip
           name: Release ${{ github.ref_name }}
           body: |
             # Fiverr Conversation Extractor ${{ github.ref_name }}
 
-            Chrome extension for extracting and managing Fiverr inbox conversations, orders, and earnings.
+            Privacy-first **local-import** archive (v2.1+). No Fiverr inbox scraping.
 
             ## Install from ZIP
-            1. Download the `.zip` attached to this release
-            2. Unzip it
-            3. Open `chrome://extensions/`, enable Developer mode
-            4. Click **Load unpacked** and select the unzipped folder
+            1. Download the `.zip`
+            2. Unzip
+            3. `chrome://extensions` → Developer mode → Load unpacked
 
-            ## Chrome Web Store
-            Upload the same ZIP on the [Developer Dashboard](https://chrome.google.com/webstore/devconsole) (manifest must be at the ZIP root).
-
-            ## Technical Details
-            - Manifest V3
-            - Side panel + full dashboard
-            - Local-only storage (no remote analytics)
+            Permissions: `storage`, `downloads`, `sidePanel` only.

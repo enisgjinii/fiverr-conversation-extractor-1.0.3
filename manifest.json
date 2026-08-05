@@ -1,18 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Fiverr Conversation Extractor",
-  "version": "2.0.0",
-  "description": "Extract conversations, orders, and earnings from Fiverr — local backup & dashboard.",
+  "version": "2.1.0",
+  "description": "Locally organize and export Fiverr-related data that you explicitly import. No inbox scraping.",
   "permissions": [
-    "activeTab",
     "storage",
-    "scripting",
     "downloads",
-    "tabs",
     "sidePanel"
-  ],
-  "host_permissions": [
-    "https://www.fiverr.com/*"
   ],
   "icons": {
     "16": "icons/icon16.png",
@@ -25,24 +19,15 @@
   "background": {
     "service_worker": "background.js"
   },
-  "content_scripts": [
-    {
-      "matches": ["https://www.fiverr.com/*"],
-      "js": ["content.js"]
-    }
-  ],
   "action": {
-    "default_title": "Open Fiverr Extractor",
+    "default_title": "Open local archive",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
   },
-  "web_accessible_resources": [
-    {
-      "resources": ["dashboard.html", "dashboard.js", "dashboard.css"],
-      "matches": ["https://www.fiverr.com/*"]
-    }
-  ]
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
 }

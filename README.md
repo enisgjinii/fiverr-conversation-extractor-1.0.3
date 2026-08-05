@@ -1,157 +1,64 @@
-# Fiverr Conversation Extractor &nbsp;&nbsp; [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-☕-orange?style=for-the-badge)](https://www.buymeacoffee.com/ianwaithaka)
+# Fiverr Conversation Extractor
 
-A Chrome extension that extracts and saves Fiverr inbox conversations with support for attachments, replies, and markdown export. Features include batch contact fetching, conversation downloading in both markdown and json formats.
+Privacy-first **local workspace** for organizing and exporting Fiverr-related conversation data that **you explicitly import**.
 
-![GitHub](https://img.shields.io/github/license/royal-crisis/fiverr-conversation-extractor)
-![Chrome Web Store](https://img.shields.io/badge/Platform-Chrome-green)
-![Tags](https://img.shields.io/badge/Tags-Chat%20Export%20%7C%20Message%20Backup%20%7C%20Conversation%20History-blue)
+Independent tool. **Not affiliated with or endorsed by Fiverr International Ltd.**
 
-## Key Features
+## What it does
 
-- 💬 Extract complete chat histories from Fiverr inbox
-- 📥 Download conversations in clean Markdown and JSON formats
-- 📱 View conversations in a dedicated tab interface
-- 📎 Download all conversation attachments
-- 📚 Track and organize conversation history
-- 💌 Support for message replies and threading
-- ⚡ Fast contact fetching
+- Import conversations via paste or JSON / Markdown / text files
+- Browse a local archive on your device
+- Export Markdown or JSON (optional on-device redaction)
+- Privacy & Data controls (retention, selective delete, wipe all)
 
-## Why Use This Extension?
+## What it does **not** do
 
-- 🔒 **Secure Backup**: Keep your important client conversations safe and accessible
-- 📊 **Better Organization**: Easily manage and search through past communications
-- ⏱️ **Time Saver**: Quick export of conversations
-- 📱 **Accessibility**: Access your conversations offline and across devices
-- 🎯 **Freelancer Focused**: Specifically designed for Fiverr freelancers' needs
+- Scrape or crawl your Fiverr inbox
+- “Fetch all” contacts / conversations / earnings
+- Live Mode or background synchronization
+- Automated messaging or account write actions
+- Remote analytics / telemetry backend
+- Read cookies or store Fiverr authentication tokens
 
-## Advanced Features
+## Permissions (Manifest V3)
 
-- 🔍 **Smart Search**: Find conversations by keyword, date, or client
-- 📋 **Rich Text Support**: Preserves formatting, links, and emoji
-- 🔄 **Auto-Sync**: Keep your conversation backups up to date
-- 📊 **Analytics Ready**: Export in formats suitable for analysis
-- 🎨 **Custom Formatting**: Choose how your exports look
+| Permission | Why |
+|------------|-----|
+| `storage` | Local archive + consent + settings |
+| `downloads` | User-initiated exports |
+| `sidePanel` | Main UI |
 
-## Download Organization
+No `host_permissions` for fiverr.com. No content scripts.
 
-When you download any file from the extension:
+## Install (developer)
 
-- It will automatically create a folder with the contact's username.
-- Attachments will be stored in an `attachments` subfolder.
-- Conversation files (both markdown and JSON) will be stored in a `conversations` subfolder.
-- All folders will be created automatically by Chrome if they don't exist.
-
-The files will be organized like this:
-
-```
-[Downloads Directory]
-└── [username]
-    ├── attachments
-    │   └── [attachment files]
-    └── conversations
-        ├── fiverr_conversation_[username]_[date].md
-        └── [username]_conversation.json
+```bash
+./build.sh
 ```
 
-This structure keeps all files related to a specific contact organized in their own directory, making it easier to manage multiple conversations and their associated files.
+Then Chrome → `chrome://extensions` → Load unpacked → select `dist/`.
 
-## Use Cases
+Store package: `store/fiverr-conversation-extractor-2.1.0.zip`
 
-- 💼 **Portfolio Building**: Extract successful project discussions
-- 📝 **Documentation**: Keep records of project requirements
-- ⚖️ **Dispute Resolution**: Maintain evidence of agreements
-- 📈 **Business Analysis**: Track communication patterns
-- 🎓 **Learning**: Review past successful interactions
+## Privacy
 
-## Keywords
-`fiverr-chat-export` `fiverr-message-backup` `conversation-extractor` `chat-history-tool` `fiverr-inbox-manager` `freelancer-tools` `client-communication-backup` `message-archiver` `chat-downloader` `fiverr-extension`
+- Affirmative first-run consent
+- Import disclosure before processing personal communications
+- Data stays in `chrome.storage.local` unless you export it
 
-## Installation
+Public privacy policy: https://enisgjinii.github.io/fiverr-conversation-extractor-privacy/
 
-1. Clone this repository or download the ZIP file
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable "Developer mode" in the top right
-4. Click "Load unpacked" and select the extension directory
+## Safety docs
 
-## Usage
+- [SECURITY.md](SECURITY.md)
+- [docs/PLATFORM_SAFETY.md](docs/PLATFORM_SAFETY.md)
+- [docs/CHROME_WEB_STORE_DISCLOSURE.md](docs/CHROME_WEB_STORE_DISCLOSURE.md)
+- [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md)
 
-1. Open your Fiverr inbox
-2. Click the extension icon
-3. Either:
-   - Click "Fetch All Contacts" to see all your conversations
-   - Click "Extract Conversation" when viewing a specific conversation
-4. Use the download button (📥) to save the conversation
-5. Use the view button (📄) to open the conversation in a new tab
-6. Click attachment buttons to download specific files
+## Version
 
-## Preview
-
-Here's how the extension looks:
-
-![Extension Preview](images/extension-preview.png)
-
-Example contact format:
-```
-joykent838 (13/11/2024)
-```
-
-For the complete extension UI mockup, see [Extension UI Design](docs/final-popup-mockup.html)
-
-## Permissions
-
-- `activeTab`: To interact with Fiverr tabs
-- `storage`: To store conversation data
-- `scripting`: To inject content scripts
-- `downloads`: To save conversations and attachments
-- `tabs`: To open conversations in new tabs
-
-## Technical Details
-
-### Supported Features
-- Message threading and reply chains
-- Attachment handling (images, documents, etc.)
-- Markdown conversion
-- HTML export options
-- JSON data format
-- Error handling and retry mechanisms
-
-### Performance
-- Lightweight (<2MB memory usage)
-- Fast contact fetching
-- Efficient storage management
-- Minimal CPU usage
-- Quick search capabilities
-
-## Future Updates
-
-- 📱 Mobile version support
-- 🌐 Multi-language support
-- 📊 Advanced analytics dashboard
-- 🔄 Real-time sync capabilities
-- 🤖 AI-powered conversation insights
-- 📦 Bulk export features (coming soon)
-
-## Development
-
-The extension uses:
-- Manifest V3
-- Chrome Extension APIs
-- Modern JavaScript (ES6+)
-- Markdown for conversation export
-
-## Support My Work
-
-<div align="center">
-  
-  [!["Buy Me A Coffee"](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/ianwaithaka)
-  
-  <p>If you find this project helpful, consider buying me a coffee! ☕️</p>
-  
-  <a href="https://www.buymeacoffee.com/ianwaithaka">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="200">
-  </a>
-</div>
+**2.1.0** — local-import architecture (major safety redesign).
 
 ## License
 
-MIT License
+MIT

@@ -1,10 +1,13 @@
 {
   "name": "fiverr-conversation-extractor",
   "private": true,
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
-    "capture:screenshots": "node scripts/capture-store-screenshots.mjs",
-    "build:popup": "cd popup && npm run build"
+    "build": "./build.sh",
+    "safety": "node scripts/safety-audit.mjs",
+    "test": "node --test scripts/archive-unit-tests.mjs",
+    "capture:screenshots": "node scripts/capture-store-screenshots.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^24.0.0"

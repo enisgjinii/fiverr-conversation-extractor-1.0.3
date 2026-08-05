@@ -2,10 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-VERSION="2.0.0"
+VERSION="2.1.0"
 cd "$ROOT"
 
-echo "Building Fiverr Conversation Extractor v${VERSION}..."
+echo "Building Fiverr Conversation Extractor v${VERSION} (local-import only)..."
 cd popup
 
 echo "Building sidepanel..."
@@ -18,7 +18,9 @@ cd "$ROOT"
 rm -rf dist
 mkdir -p dist/icons store/screenshots
 
-cp background.js content.js dist/
+cp background.js dist/
+# Intentionally NOT copying content.js — local-import architecture has no content script.
+
 cp popup/dist/sidepanel.js dist/
 cp popup/dist/dashboard.js dist/
 cp popup/dist/style.css dist/sidepanel.css
@@ -27,14 +29,13 @@ cp popup/dist/style.css dist/dashboard.css
 cp images/icons/icon16.png images/icons/icon48.png images/icons/icon128.png dist/icons/
 cp images/icons/icon128.png store/icon-128.png
 
-cat > dist/manifest.json << 'EOF'
+cat > dist/manifest.json << EOF
 {
   "manifest_version": 3,
   "name": "Fiverr Conversation Extractor",
-  "version": "2.0.0",
-  "description": "Extract conversations, orders, and earnings from Fiverr — local backup & dashboard.",
-  "permissions": ["activeTab", "storage", "scripting", "downloads", "tabs", "sidePanel"],
-  "host_permissions": ["https://www.fiverr.com/*"],
+  "version": "${VERSION}",
+  "description": "Locally organize and export Fiverr-related data that you explicitly import. No inbox scraping.",
+  "permissions": ["storage", "downloads", "sidePanel"],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -42,19 +43,17 @@ cat > dist/manifest.json << 'EOF'
   },
   "side_panel": { "default_path": "sidepanel.html" },
   "background": { "service_worker": "background.js" },
-  "content_scripts": [{ "matches": ["https://www.fiverr.com/*"], "js": ["content.js"] }],
   "action": {
-    "default_title": "Open Fiverr Extractor",
+    "default_title": "Open local archive",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
   },
-  "web_accessible_resources": [{
-    "resources": ["dashboard.html", "dashboard.js", "dashboard.css"],
-    "matches": ["https://www.fiverr.com/*"]
-  }]
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
 }
 EOF
 
@@ -64,7 +63,7 @@ cat > dist/sidepanel.html << 'EOF'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fiverr Extractor</title>
+    <title>Local Archive</title>
     <link rel="stylesheet" href="sidepanel.css">
   </head>
   <body>
@@ -80,7 +79,7 @@ cat > dist/dashboard.html << 'EOF'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fiverr Dashboard</title>
+    <title>Local Archive Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
   </head>
   <body>
@@ -91,15 +90,15 @@ cat > dist/dashboard.html << 'EOF'
 EOF
 
 ZIP_NAME="fiverr-conversation-extractor-${VERSION}.zip"
-rm -f "store/${ZIP_NAME}"
+rm -f "store/${ZIP_NAME}" "store/fiverr-conversation-extractor-2.0.0.zip"
 (
   cd dist
   zip -r -q "../store/${ZIP_NAME}" . -x "*.DS_Store" -x "**/.DS_Store"
 )
 
 echo ""
-echo "Done!"
-echo "  Unpackaged: dist/  (load in chrome://extensions/)"
+echo "Done! v${VERSION}"
+echo "  Unpackaged: dist/"
 echo "  Store ZIP:  store/${ZIP_NAME}"
-echo "  Store icon: store/icon-128.png"
-echo "  Screenshots: store/screenshots/"
+echo "  Permissions: storage, downloads, sidePanel"
+echo "  No host_permissions / content scripts / Fiverr network access"
