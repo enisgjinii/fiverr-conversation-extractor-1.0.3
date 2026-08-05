@@ -31,16 +31,16 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: store/fiverr-conversation-extractor-2.1.0.zip
+          files: store/fiverr-conversation-extractor-2.2.0.zip
           name: Release ${{ github.ref_name }}
           body: |
             # Fiverr Conversation Extractor ${{ github.ref_name }}
 
-            Privacy-first **local-import** archive (v2.1+). No Fiverr inbox scraping.
+            Privacy-first local archive with explicit visible-conversation capture and file/paste imports (v2.2+). No Fiverr API crawling or background sync.
 
             ## Install from ZIP
             1. Download the `.zip`
             2. Unzip
             3. `chrome://extensions` → Developer mode → Load unpacked
 
-            Permissions: `storage`, `downloads`, `sidePanel` only.
+            Permissions: `storage`, `downloads`, `sidePanel`, `activeTab`, `scripting`.

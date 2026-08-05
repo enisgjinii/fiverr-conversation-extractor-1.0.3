@@ -2,7 +2,7 @@
 
 ## Threat model
 
-Fiverr Conversation Extractor is a **local-only** Chrome extension. It organizes and exports data the user explicitly imports (paste or file). It does **not** authenticate to Fiverr, scrape Fiverr, or operate a remote backend.
+Fiverr Conversation Extractor is a local-first Chrome extension. It organizes data the user explicitly imports and can capture only the message text currently rendered in an active Fiverr inbox tab. It does **not** authenticate to Fiverr APIs, paginate conversations, crawl the inbox, or operate a remote backend.
 
 ### Assets
 
@@ -17,19 +17,21 @@ Fiverr Conversation Extractor is a **local-only** Chrome extension. It organizes
 
 1. **User-provided files/paste** — untrusted. Parsed and sanitized before storage/display.
 2. **Chrome extension storage** — trusted local store on the user’s device.
-3. **Fiverr.com** — **out of scope**. The extension has no host permission and no content script.
+3. **Active Fiverr inbox tab** — temporary `activeTab` access only. A user-approved `chrome.scripting.executeScript` call reads visible DOM text without network requests or page modification.
 
 ### Non-goals / explicitly out of scope
 
 - Reading Fiverr session cookies or tokens
-- Authenticated calls to Fiverr APIs
+- Authenticated or undocumented calls to Fiverr APIs
 - Bulk inbox crawling, Live Mode, or background sync
 - Sending messages or performing account write actions
 - Remote telemetry or crash reporting with user content
 
 ## Controls
 
-- Minimum permissions: `storage`, `downloads`, `sidePanel`
+- Minimum permissions for the retained feature set: `storage`, `downloads`, `sidePanel`, `activeTab`, `scripting`
+- No `host_permissions` and no persistent content scripts
+- Visible capture requires an explicit button click and confirmation
 - Strict MV3 CSP: `script-src 'self'; object-src 'self'`
 - No `eval` / `new Function` / remote scripts
 - Messages rendered via React text nodes (`textContent` semantics), not `innerHTML`

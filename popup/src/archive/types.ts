@@ -1,4 +1,4 @@
-/** Local archive schema — no Fiverr network access. */
+/** Local archive schema — no authenticated Fiverr API access. */
 
 export const CONSENT_VERSION = 1
 export const STORAGE_KEYS = {
@@ -29,7 +29,7 @@ export interface ArchiveConversation {
   contactUsername: string
   title?: string
   importedAt: string
-  source: 'paste' | 'json' | 'markdown' | 'text' | 'legacy'
+  source: 'paste' | 'json' | 'markdown' | 'text' | 'legacy' | 'visible-fiverr'
   messages: ArchiveMessage[]
 }
 

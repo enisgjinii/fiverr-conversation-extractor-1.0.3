@@ -19,6 +19,7 @@ const FORBIDDEN = [
   { re: /FETCH_NOTIFICATIONS/, label: 'FETCH_NOTIFICATIONS' },
   { re: /EXTRACT_CONVERSATION/, label: 'EXTRACT_CONVERSATION' },
   { re: /chrome\.cookies/i, label: 'chrome.cookies' },
+  { re: /\bfetch\s*\(/i, label: 'runtime fetch call' },
   { re: /host_permissions/i, label: 'host_permissions in manifest (check context)' },
 ]
 
@@ -26,10 +27,7 @@ const SCAN_DIRS = [
   path.join(root, 'dist'),
   path.join(root, 'background.js'),
   path.join(root, 'manifest.json'),
-  path.join(root, 'popup', 'src', 'archive'),
-  path.join(root, 'popup', 'src', 'LocalWorkspace.tsx'),
-  path.join(root, 'popup', 'src', 'sidepanel.tsx'),
-  path.join(root, 'popup', 'src', 'dashboard.tsx'),
+  path.join(root, 'popup', 'src'),
 ]
 
 function walk(p, out = []) {
@@ -40,7 +38,7 @@ function walk(p, out = []) {
     return out
   }
   for (const name of fs.readdirSync(p)) {
-    if (name === 'node_modules' || name === 'sprint') continue
+    if (name === 'node_modules') continue
     walk(path.join(p, name), out)
   }
   return out
@@ -84,12 +82,12 @@ if (fs.existsSync(path.join(root, 'content.js'))) {
 const distManifest = path.join(root, 'dist', 'manifest.json')
 if (fs.existsSync(distManifest)) {
   const m = JSON.parse(fs.readFileSync(distManifest, 'utf8'))
-  const allowed = new Set(['storage', 'downloads', 'sidePanel'])
+  const allowed = new Set(['storage', 'downloads', 'sidePanel', 'activeTab', 'scripting'])
   for (const p of m.permissions || []) {
     if (!allowed.has(p)) failures.push(`dist/manifest permission not allowed: ${p}`)
   }
   if (m.content_scripts?.length) failures.push('dist/manifest has content_scripts')
-  if (m.version !== '2.1.0') failures.push(`dist/manifest version expected 2.1.0 got ${m.version}`)
+  if (m.version !== '2.2.0') failures.push(`dist/manifest version expected 2.2.0 got ${m.version}`)
 }
 
 if (failures.length) {

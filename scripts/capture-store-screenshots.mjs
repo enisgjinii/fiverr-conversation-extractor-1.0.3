@@ -76,51 +76,45 @@ async function main() {
     await dash.setViewport(VIEWPORT)
     await dash.goto(`chrome-extension://${extId}/dashboard.html`, { waitUntil: 'networkidle0', timeout: 60000 })
     await wait(1000)
-    // Bypass local auth screen + seed demo data for a store-ready UI shot
+    // Accept the disclosure and seed synthetic local data for store-ready shots.
     await dash.evaluate(async () => {
       await chrome.storage.local.set({
-        currentUser: { username: 'seller_demo', email: 'seller@example.com', createdAt: Date.now() },
-        darkMode: true,
-        currentUsername: 'client_alpha',
-        allContacts: [
-          { username: 'client_alpha', lastMessage: 'Looking forward to the delivery', date: '2026-08-01' },
-          { username: 'design_buyer', lastMessage: 'Can we revise the logo?', date: '2026-07-28' },
-          { username: 'startup_ceo', lastMessage: 'Invoice received, thanks!', date: '2026-07-20' },
-        ],
-        conversationData: {
-          username: 'client_alpha',
-          messages: [
-            { sender: 'client_alpha', text: 'Hi! Can we adjust the timeline?', timestamp: '14:32' },
-            { sender: 'seller_demo', text: 'Absolutely — I will update milestones today.', timestamp: '14:35' },
+        userConsent: { version: 1, acceptedAt: new Date().toISOString() },
+        privacySettings: { retention: 'never', darkMode: true },
+        legacyMigrationDone: true,
+        localArchive: {
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          conversations: [
+            {
+              id: 'demo-conversation',
+              contactUsername: 'client_alpha',
+              importedAt: new Date().toISOString(),
+              source: 'visible-fiverr',
+              messages: [
+                { id: 'demo-1', sender: 'client_alpha', text: 'Can we adjust the delivery timeline?', timestamp: '14:32' },
+                { id: 'demo-2', sender: 'you', text: 'Absolutely — I will update the milestones today.', timestamp: '14:35' },
+              ],
+            },
           ],
         },
-        ordersData: [{ id: 'FO1', title: 'Landing page redesign', status: 'Active', price: '$350' }],
-        earningsData: [{ amount: 350, date: '2026-08-01', label: 'August' }],
       })
     })
     await dash.reload({ waitUntil: 'networkidle0' })
     await wait(2500)
-    await shot(dash, 'screenshot-2-dashboard.png')
+    await shot(dash, 'screenshot-2-import.png')
 
-    // Combined: side panel next to a blank branded page is less useful than extension UIs alone.
-    // Keep Fiverr capture only if already signed in (skip login wall uploads).
-    const fiverr = await browser.newPage()
-    await fiverr.setViewport(VIEWPORT)
-    try {
-      await fiverr.goto('https://www.fiverr.com/inbox', { waitUntil: 'domcontentloaded', timeout: 45000 })
-      await wait(2500)
-      const isLoginWall = await fiverr.evaluate(() =>
-        /sign in to your account/i.test(document.body?.innerText || '')
+    const openedArchive = await dash.evaluate(() => {
+      const button = Array.from(document.querySelectorAll('nav button')).find((item) =>
+        item.textContent?.includes('Archive')
       )
-      if (!isLoginWall) {
-        await shot(fiverr, 'screenshot-3-fiverr-context.png')
-      } else {
-        console.warn('Skipping Fiverr context shot (login wall — sign in to Brave profile for a live inbox capture)')
-        const stale = path.join(OUT, 'screenshot-3-fiverr-context.png')
-        if (fs.existsSync(stale)) fs.unlinkSync(stale)
-      }
-    } catch (e) {
-      console.warn('Fiverr page screenshot skipped:', e.message)
+      if (!(button instanceof HTMLButtonElement)) return false
+      button.click()
+      return true
+    })
+    if (openedArchive) {
+      await wait(500)
+      await shot(dash, 'screenshot-3-local-archive.png')
     }
 
     console.log('Done. Upload PNGs from store/screenshots/ to the Chrome Web Store.')

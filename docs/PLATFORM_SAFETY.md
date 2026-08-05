@@ -18,6 +18,20 @@ LOCAL EXPORT (optional redaction)
 
 There is **no** Fiverr session crawler path.
 
+An additional narrowly scoped path is allowed:
+
+```
+EXPLICIT USER CLICK + CONFIRMATION
+        ↓
+TEMPORARY activeTab ACCESS
+        ↓
+READ CURRENTLY VISIBLE INBOX DOM TEXT
+        ↓
+SANITIZE + LOCAL ARCHIVE
+```
+
+This path must never fetch, scroll, paginate, navigate, poll, click page controls, or submit anything.
+
 ## Forbidden features (do not reintroduce)
 
 | Feature | Why forbidden |
@@ -37,6 +51,7 @@ There is **no** Fiverr session crawler path.
 ## Required product behavior
 
 - Every processing of personal communications requires an explicit user gesture + disclosure dialog.
+- Visible-page capture may read only message rows already rendered in the active inbox conversation.
 - Opening Fiverr, the extension, or the dashboard must **not** start extraction.
 - Prefer removing a feature over throttling an unsafe one.
 - Single purpose: *Locally organize and export Fiverr-related data that the user explicitly provides.*

@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Fiverr Conversation Extractor",
-  "version": "2.1.0",
-  "description": "Locally organize and export Fiverr-related data that you explicitly import. No inbox scraping.",
+  "version": "2.2.0",
+  "description": "Locally capture visible Fiverr messages or import files, then organize and export them privately.",
   "permissions": [
     "storage",
     "downloads",
-    "sidePanel"
+    "sidePanel",
+    "activeTab",
+    "scripting"
   ],
   "icons": {
     "16": "icons/icon16.png",

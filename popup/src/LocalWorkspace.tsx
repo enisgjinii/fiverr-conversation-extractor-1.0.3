@@ -9,6 +9,7 @@ import {
   Trash2,
   AlertTriangle,
   CheckCircle2,
+  ScanText,
   Moon,
   Sun,
 } from 'lucide-react'
@@ -23,6 +24,7 @@ import { Switch } from '@/components/ui/switch'
 import {
   CONSENT_VERSION,
   applyRetention,
+  captureCurrentVisibleFiverrConversation,
   conversationToJson,
   conversationToMarkdown,
   deleteAllLocalData,
@@ -31,7 +33,6 @@ import {
   detectLegacyData,
   discardLegacyData,
   downloadTextFile,
-  loadArchive,
   loadConsent,
   loadPrivacySettings,
   migrateLegacyIntoArchive,
@@ -91,8 +92,9 @@ function ConsentGate({ onAccepted }: { onAccepted: () => void }) {
             until you choose an import or export action.
           </p>
           <p>
-            This extension does not scrape Fiverr, does not sync your inbox automatically, and
-            does not send messages on your behalf.
+            This extension does not call Fiverr APIs, crawl your inbox, synchronize in the
+            background, or send messages. Its optional page capture reads only currently visible
+            conversation text after you explicitly approve it.
           </p>
           <label className="flex items-start gap-3 rounded-lg border p-3 cursor-pointer">
             <input
@@ -163,6 +165,9 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
   })
   const [confirmProcess, setConfirmProcess] = useState(false)
   const [pendingImport, setPendingImport] = useState<null | (() => Promise<void>)>(null)
+  const [processDisclosure, setProcessDisclosure] = useState(
+    'The extension will process content you explicitly provide locally on this device.'
+  )
   const [redaction, setRedaction] = useState<RedactionOptions>({
     emails: false,
     phones: false,
@@ -172,8 +177,7 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
   const [confirmWipe, setConfirmWipe] = useState(false)
 
   const refresh = useCallback(async () => {
-    const [a, s, c, leg] = await Promise.all([
-      loadArchive(),
+    const [s, c, leg] = await Promise.all([
       loadPrivacySettings(),
       loadConsent(),
       detectLegacyData(),
@@ -201,8 +205,12 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
     setTimeout(() => setStatus(null), 4000)
   }
 
-  const runImport = (fn: () => Promise<void>) => {
+  const runImport = (fn: () => Promise<void>, disclosure?: string) => {
     setPendingImport(() => fn)
+    setProcessDisclosure(
+      disclosure ??
+        'The extension will process content you explicitly provide locally on this device.'
+    )
     setConfirmProcess(true)
   }
 
@@ -214,8 +222,8 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
       showStatus('ok', 'Imported locally')
       await refresh()
       setTab('archive')
-    } catch {
-      showStatus('err', 'Import failed')
+    } catch (error) {
+      showStatus('err', error instanceof Error ? error.message : 'Import failed')
     } finally {
       setPendingImport(null)
     }
@@ -228,6 +236,17 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
       setPaste('')
       setSelectedId(conv.id)
     })
+  }
+
+  const handleVisibleFiverrCapture = () => {
+    runImport(
+      async () => {
+        const conversation = await captureCurrentVisibleFiverrConversation()
+        await upsertConversation(conversation)
+        setSelectedId(conversation.id)
+      },
+      'The extension will read only message rows currently rendered and visible in the active Fiverr inbox conversation. It will not fetch APIs, scroll, paginate, navigate, monitor, or send anything.'
+    )
   }
 
   const handleFile = (file: File | null) => {
@@ -372,6 +391,29 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
 
         {tab === 'import' && (
           <div className="space-y-4">
+            <Card className="border-primary/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <ScanText className="h-4 w-4 text-primary" />
+                  Import visible Fiverr conversation
+                </CardTitle>
+                <CardDescription>
+                  Open one Fiverr inbox conversation, keep its messages visible, then click below.
+                  Only currently rendered text is copied locally.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="rounded-md border bg-muted/30 p-3 text-xs text-muted-foreground">
+                  No Fiverr API calls, cookies, pagination, scrolling, background monitoring, or
+                  automated actions. Hidden or unloaded messages are not collected.
+                </div>
+                <Button onClick={handleVisibleFiverrCapture}>
+                  <ScanText className="h-4 w-4 mr-2" />
+                  Capture visible conversation
+                </Button>
+              </CardContent>
+            </Card>
+
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">Import conversation</CardTitle>
@@ -625,8 +667,7 @@ export function LocalWorkspace({ mode }: { mode: 'sidepanel' | 'dashboard' }) {
             <CardHeader>
               <CardTitle className="text-base">Process personal communications?</CardTitle>
               <CardDescription>
-                Fiverr Conversation Extractor processes conversation content you provide locally on your device.
-                Nothing is uploaded to our servers.
+                {processDisclosure} Nothing is uploaded to our servers.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex gap-2 justify-end">

@@ -1,11 +1,11 @@
-# Chrome Web Store Disclosure Guide (v2.1.0)
+# Chrome Web Store Disclosure Guide (v2.2.0)
 
-Use with the Privacy practices tab. Answers must match the **local-import** build.
+Use with the Privacy practices tab. Answers must match the local-import + visible-page-capture build.
 
 ## Single purpose
 
 ```
-Locally organize and export Fiverr-related conversation data that the user explicitly imports (paste or file). No Fiverr inbox scraping or background sync.
+Locally organize and export Fiverr-related conversation data the user explicitly imports, including an optional one-click capture of only the currently visible inbox conversation text.
 ```
 
 ## Remote code?
@@ -29,6 +29,16 @@ Saves Markdown/JSON exports the user explicitly requests to their Downloads fold
 Provides the primary local-archive UI beside the browser window.
 ```
 
+### activeTab
+```
+Provides temporary access to the active tab only after the user invokes the extension. It is used solely for the user-approved “Capture visible conversation” action.
+```
+
+### scripting
+```
+Runs a packaged, local function after the user clicks Capture and confirms the disclosure. It reads only currently rendered message text from an active Fiverr inbox conversation. It does not fetch, scroll, paginate, navigate, monitor, or modify the page.
+```
+
 ## Host permissions
 
 **None.** Do not declare `https://www.fiverr.com/*`.
@@ -45,7 +55,7 @@ Provides the primary local-archive UI beside the browser window.
 | Location | No | |
 | Web history | No | |
 | User activity (keystrokes, etc.) | No | |
-| Website content | **Yes (limited)** | Only content the user pastes/imports—not live page scraping |
+| Website content | **Yes (limited)** | User imports it or explicitly captures currently visible inbox message text |
 
 ## Certifications
 
@@ -61,8 +71,9 @@ https://enisgjinii.github.io/fiverr-conversation-extractor-privacy/
 
 **Summary**
 ```
-Privacy-first local archive for Fiverr-related conversations you import yourself. Organize and export on-device—no inbox scraping.
+Privacy-first local archive for imported or currently visible Fiverr conversations. No API crawling, background sync, or messaging.
 ```
 
 **Avoid in listing/screenshots**
 - Fetch All, Live Mode, Sync All, automatic extraction, earnings API fetch
+- Claims that the extension has no Fiverr page access (visible capture uses temporary `activeTab`)

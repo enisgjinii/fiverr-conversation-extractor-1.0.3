@@ -1,4 +1,4 @@
-# Release Checklist — v2.1.0 (local-import)
+# Release Checklist — v2.2.0 (local import + visible capture)
 
 - [ ] No automatic Fiverr requests
 - [ ] No bulk data extraction
@@ -10,8 +10,9 @@
 - [ ] No authentication storage
 - [ ] No remote analytics / telemetry / third-party backend
 - [ ] No remote code
-- [ ] Permissions = `storage`, `downloads`, `sidePanel` only
+- [ ] Permissions = `storage`, `downloads`, `sidePanel`, `activeTab`, `scripting` only
 - [ ] No `host_permissions` / content scripts
+- [ ] Visible capture reads rendered DOM only and makes no network requests
 - [ ] Privacy policy matches behavior
 - [ ] Store disclosures match behavior
 - [ ] Affirmative consent (unchecked by default)
@@ -19,8 +20,8 @@
 - [ ] `node scripts/safety-audit.mjs` passes
 - [ ] `./build.sh` succeeds
 - [ ] Dist audited (no `content.js`, no `credentials`, no `/inbox/contacts`)
-- [ ] Screenshots show Import / Archive / Export / Privacy (not Fetch All / Live Mode)
-- [ ] Version `2.1.0` consistent in manifest + ZIP name
+- [ ] Screenshots show Visible Capture / Import / Archive / Export / Privacy (not Fetch All / Live Mode)
+- [ ] Version `2.2.0` consistent in manifest + ZIP name
 - [ ] ZIP contains only production files (manifest at root)
 
 **Verdict target:** READY FOR REVIEW only if every box is checked.

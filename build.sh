@@ -2,10 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-VERSION="2.1.0"
+VERSION="2.2.0"
 cd "$ROOT"
 
-echo "Building Fiverr Conversation Extractor v${VERSION} (local-import only)..."
+echo "Building Fiverr Conversation Extractor v${VERSION} (local import + visible-page capture)..."
 cd popup
 
 echo "Building sidepanel..."
@@ -34,8 +34,8 @@ cat > dist/manifest.json << EOF
   "manifest_version": 3,
   "name": "Fiverr Conversation Extractor",
   "version": "${VERSION}",
-  "description": "Locally organize and export Fiverr-related data that you explicitly import. No inbox scraping.",
-  "permissions": ["storage", "downloads", "sidePanel"],
+  "description": "Locally capture visible Fiverr messages or import files, then organize and export them privately.",
+  "permissions": ["storage", "downloads", "sidePanel", "activeTab", "scripting"],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -90,7 +90,7 @@ cat > dist/dashboard.html << 'EOF'
 EOF
 
 ZIP_NAME="fiverr-conversation-extractor-${VERSION}.zip"
-rm -f "store/${ZIP_NAME}" "store/fiverr-conversation-extractor-2.0.0.zip"
+rm -f "store/${ZIP_NAME}" "store/fiverr-conversation-extractor-2.0.0.zip" "store/fiverr-conversation-extractor-2.1.0.zip"
 (
   cd dist
   zip -r -q "../store/${ZIP_NAME}" . -x "*.DS_Store" -x "**/.DS_Store"
@@ -100,5 +100,5 @@ echo ""
 echo "Done! v${VERSION}"
 echo "  Unpackaged: dist/"
 echo "  Store ZIP:  store/${ZIP_NAME}"
-echo "  Permissions: storage, downloads, sidePanel"
-echo "  No host_permissions / content scripts / Fiverr network access"
+echo "  Permissions: storage, downloads, sidePanel, activeTab, scripting"
+echo "  No host_permissions / content scripts / Fiverr API or network access"

@@ -1,19 +1,21 @@
 # Fiverr Conversation Extractor
 
-Privacy-first **local workspace** for organizing and exporting Fiverr-related conversation data that **you explicitly import**.
+Privacy-first local workspace for capturing the currently visible Fiverr conversation or organizing data that **you explicitly import**.
 
 Independent tool. **Not affiliated with or endorsed by Fiverr International Ltd.**
 
 ## What it does
 
 - Import conversations via paste or JSON / Markdown / text files
+- Capture only message text currently rendered in the active Fiverr inbox tab
 - Browse a local archive on your device
 - Export Markdown or JSON (optional on-device redaction)
 - Privacy & Data controls (retention, selective delete, wipe all)
 
 ## What it does **not** do
 
-- Scrape or crawl your Fiverr inbox
+- Crawl, paginate, or bulk-scrape your Fiverr inbox
+- Call Fiverr APIs or reuse your authenticated session for hidden requests
 - “Fetch all” contacts / conversations / earnings
 - Live Mode or background synchronization
 - Automated messaging or account write actions
@@ -27,8 +29,10 @@ Independent tool. **Not affiliated with or endorsed by Fiverr International Ltd.
 | `storage` | Local archive + consent + settings |
 | `downloads` | User-initiated exports |
 | `sidePanel` | Main UI |
+| `activeTab` | Temporary access after you invoke the extension |
+| `scripting` | Read visible DOM text after you click Capture |
 
-No `host_permissions` for fiverr.com. No content scripts.
+No `host_permissions` for fiverr.com. No persistent content scripts. The capture script runs only after an explicit click, reads visible DOM, and makes no network requests.
 
 ## Install (developer)
 
@@ -38,7 +42,7 @@ No `host_permissions` for fiverr.com. No content scripts.
 
 Then Chrome → `chrome://extensions` → Load unpacked → select `dist/`.
 
-Store package: `store/fiverr-conversation-extractor-2.1.0.zip`
+Store package: `store/fiverr-conversation-extractor-2.2.0.zip`
 
 ## Privacy
 
@@ -57,7 +61,7 @@ Public privacy policy: https://enisgjinii.github.io/fiverr-conversation-extracto
 
 ## Version
 
-**2.1.0** — local-import architecture (major safety redesign).
+**2.2.0** — local import plus explicit, visible-page-only Fiverr conversation capture.
 
 ## License
 
